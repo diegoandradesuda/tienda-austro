@@ -12,7 +12,7 @@ Tienda en línea de productos inspirados en la tradición artesanal del Austro e
 
 Guarda una captura de la página `/productos` en `docs/catalogo.png` y se mostrará aquí:
 
-![Catálogo de Tienda Austro](docs/catalogo.png)
+![Catálogo de Tienda Austro](docs/catalogo.jpg)
 
 ## Estructura del proyecto
 
