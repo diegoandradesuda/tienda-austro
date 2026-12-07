@@ -4,9 +4,9 @@ Tienda en línea de productos inspirados en la tradición artesanal del Austro e
 
 ## Datos del estudiante
 
-- **Nombre:** [Escribe tu nombre]
-- **Curso:** [Escribe tu curso]
-- **Tienda publicada en Vercel:** [Pega aquí tu enlace https://....vercel.app]
+- **Nombre:** Diego Andrade
+- **Curso:** 1ro "B"
+- **Tienda publicada en Vercel:** https://tienda-austro-ashen.vercel.app/
 
 ## Captura del catálogo
 
