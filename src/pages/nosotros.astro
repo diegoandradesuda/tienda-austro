@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Beneficio from '../components/Beneficio.astro';
+---
+<Layout>
+  <main class="nosotros">
+    <section class="intro">
+      <span class="eyebrow">Nuestra esencia</span>
+      <h1>Tradición del Austro, cerca de ti.</h1>
+      <p>En Tienda Austro reunimos productos inspirados en la creatividad, los saberes y el trabajo artesanal de nuestra región. Queremos acercar la riqueza cultural del Austro ecuatoriano a cada hogar.</p>
+    </section>
+    <section class="historia">
+      <h2>¿Quiénes somos?</h2>
+      <p>Somos una tienda que celebra los productos hechos con dedicación. Nuestro catálogo reúne piezas de cerámica, textiles, joyería y accesorios que reflejan la identidad y el talento de los artesanos del Austro.</p>
+    </section>
+    <section class="valores">
+      <h2>¿Por qué elegir Tienda Austro?</h2>
+      <div class="beneficios">
+        <Beneficio icono="🧵" titulo="Trabajo artesanal" texto="Valoramos las técnicas y los detalles de cada pieza elaborada con dedicación." />
+        <Beneficio icono="🏔️" titulo="Identidad local" texto="Compartimos productos inspirados en la cultura y tradición del Austro ecuatoriano." />
+        <Beneficio icono="🤎" titulo="Compra cercana" texto="Ofrecemos una experiencia sencilla para descubrir productos con historia." />
+      </div>
+    </section>
+  </main>
+</Layout>
+<style>
+  .nosotros { flex: 1; padding: 3.5rem 1.5rem; background: #faf6f2; color: #261f1d; font-family: system-ui, sans-serif; }
+  .intro, .historia, .valores { width: min(100%, 950px); margin: 0 auto 2.5rem; }
+  .intro { padding: 2.5rem; border-radius: 1rem; background: #efe2d7; }
+  .eyebrow { color: #a44c30; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { max-width: 650px; margin: .6rem 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+  h2 { color: #392b25; }
+  .intro p, .historia p { max-width: 760px; color: #665951; line-height: 1.75; }
+  .beneficios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+  @media (max-width: 650px) { .beneficios { grid-template-columns: 1fr; } .intro { padding: 1.5rem; } }
+</style>

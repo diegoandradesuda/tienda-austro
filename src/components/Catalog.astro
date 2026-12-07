@@ -1,0 +1,235 @@
+---
+import { productos as products } from '../data/productos.js';
+---
+
+<main class="catalog">
+  <section class="catalog-content" aria-labelledby="catalog-title">
+    <header class="catalog-heading">
+      <div>
+        <h1 id="catalog-title">Catálogo</h1>
+        <p class="product-count">Mostrando {products.length} productos</p>
+      </div>
+      <p class="cart-count" id="cart-count" aria-live="polite">Carrito: 0 productos</p>
+    </header>
+
+    <div class="product-grid">
+      {products.map((product) => (
+        <article class="product-card">
+          <div class:list={['product-art', `art-${product.color}`]} aria-hidden="true">
+            <span>{product.icon}</span>
+          </div>
+          <div class="product-details">
+            <span class="product-category">{product.category}</span>
+            <h2>{product.name}</h2>
+            <p class="product-description">{product.description}</p>
+            <div class="product-purchase">
+              <span class="product-price">${product.price.toFixed(2)}</span>
+              <button
+                type="button"
+                class="add-button"
+                data-add-to-cart
+                aria-label={`Agregar ${product.name} al carrito`}
+              >
+                Agregar
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</main>
+
+<script>
+  let cartCount = 0;
+  const cartStatus = document.querySelector('#cart-count');
+
+  document.querySelectorAll('[data-add-to-cart]').forEach((button) => {
+    button.addEventListener('click', () => {
+      cartCount += 1;
+      if (cartStatus) {
+        cartStatus.textContent = `Carrito: ${cartCount} ${cartCount === 1 ? 'producto' : 'productos'}`;
+      }
+    });
+  });
+</script>
+
+<style>
+  .catalog {
+    min-height: calc(100vh - 130px);
+    padding: 2rem 1.5rem;
+    background: #faf6f2;
+    color: #261f1d;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .catalog-content {
+    width: min(100%, 950px);
+    margin: 0 auto;
+  }
+
+  .catalog-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .catalog-heading h1 {
+    margin: 0 0 0.2rem;
+    font-size: 1.6rem;
+  }
+
+  .product-count,
+  .cart-count {
+    margin: 0;
+    color: #776d67;
+    font-size: 0.8rem;
+  }
+
+  .cart-count {
+    padding-bottom: 0.15rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .product-card {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(38 31 29 / 8%);
+  }
+
+  .product-art {
+    display: grid;
+    min-height: 135px;
+    place-items: center;
+  }
+
+  .product-art span {
+    font-size: 4.25rem;
+    line-height: 1;
+  }
+
+  .art-sand {
+    background: #f7e8c8;
+  }
+
+  .art-sea {
+    background: #e6f0ed;
+  }
+
+  .art-lilac {
+    background: #f1eaf2;
+  }
+
+  .art-rose {
+    background: #faeae4;
+  }
+
+  .art-sage {
+    background: #edf2e7;
+  }
+
+  .art-cocoa { background: #f0e1d6; }
+  .art-honey { background: #f6edcf; }
+
+  .product-details {
+    display: flex;
+    min-height: 132px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+
+  .product-category {
+    border-radius: 999px;
+    background: #f9e5d9;
+    color: #a44c30;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  .product-details h2 {
+    margin: 0.35rem 0 0.2rem;
+    font-size: 0.9rem;
+  }
+
+  .product-description {
+    margin: 0;
+    color: #776d67;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .product-purchase {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .product-price {
+    color: #c4482b;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .add-button {
+    border: 0;
+    border-radius: 999px;
+    background: #b94a2f;
+    color: #fff;
+    padding: 0.4rem 0.8rem;
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+
+  .add-button:hover {
+    transform: translateY(-1px);
+    background: #963b25;
+  }
+
+  .add-button:focus-visible {
+    outline: 3px solid #e8a88d;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 760px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .catalog {
+      padding: 1.5rem 1rem;
+    }
+
+    .catalog-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .product-art {
+      min-height: 155px;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+// Detectamos la ruta actual para resaltar el botón activo automáticamente
+const currentPath = Astro.url.pathname;
+---
+
+<header class="navbar">
+  <div class="navbar-container">
+    <a href="/" class="brand">
+      <svg xmlns="http://w3.org" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c85a32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+      </svg>
+      <span>Tienda Austro</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="/" class={currentPath === '/' ? 'active' : ''}>Inicio</a>
+      <a href="/productos" class={currentPath === '/productos' ? 'active' : ''}>Productos</a>
+      <a href="/nosotros" class={currentPath === '/nosotros' ? 'active' : ''}>Nosotros</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    background-color: #261f1d;
+    color: #ffffff;
+    padding: 0.9rem 2rem;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .navbar-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #d6cfc9;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: #ffffff;
+  }
+
+  .nav-links a.active {
+    background-color: #c85a32;
+    color: #ffffff;
+    font-weight: 600;
+  }
+</style>
