@@ -4,15 +4,15 @@ Tienda en línea de productos inspirados en la tradición artesanal del Austro e
 
 ## Datos del estudiante
 
-- **Nombre:** [Escribe tu nombre]
-- **Curso:** [Escribe tu curso]
-- **Tienda publicada en Vercel:** [Pega aquí tu enlace https://....vercel.app]
+- **Nombre:** Diego Andrade
+- **Curso:** 1ro "B"
+- **Tienda publicada en Vercel:** https://tienda-austro-ashen.vercel.app/
 
 ## Captura del catálogo
 
 Guarda una captura de la página `/productos` en `docs/catalogo.png` y se mostrará aquí:
 
-![Catálogo de Tienda Austro](docs/catalogo.png)
+![Catálogo de Tienda Austro](docs/catalogo.jpg)
 
 ## Estructura del proyecto
 
