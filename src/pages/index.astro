@@ -1,8 +1,133 @@
 ---
-import Catalog from '../components/Catalog.astro';
+// src/pages/index.astro
+// Ajusta el nombre del layout si el tuyo se llama distinto (mira la carpeta src/layouts).
 import Layout from '../layouts/Layout.astro';
+import Beneficio from '../components/Beneficio.astro';
+import Artesanos from '../components/secciones/Artesanos.astro';
+
+const categorias = [
+  { icono: '👒', nombre: 'Sombreros' },
+  { icono: '🏺', nombre: 'Cerámica' },
+  { icono: '💎', nombre: 'Joyería' },
+  { icono: '🧣', nombre: 'Textiles' },
+];
+
+const destacados = [
+  { icono: '👒', nombre: 'Sombrero de paja toquilla', detalle: 'Tejido a mano en Sígsig.', precio: 45 },
+  { icono: '🏺', nombre: 'Jarrón de cerámica', detalle: 'Motivos cañaris, hecho en Cuenca.', precio: 28.5 },
+  { icono: '💎', nombre: 'Aretes de filigrana', detalle: 'Plata 950 trabajada en Chordeleg.', precio: 35 },
+];
+
+const beneficios = [
+  { icono: '🤲', titulo: 'Hecho a mano', texto: 'Cada pieza la elabora un artesano del Austro.' },
+  { icono: '📦', titulo: 'Envíos a todo el país', texto: 'Embalamos con cuidado para que llegue intacto.' },
+  { icono: '🔒', titulo: 'Pago seguro', texto: 'Tus datos están protegidos en cada compra.' },
+];
 ---
 
-<Layout>
-  <Catalog />
+<Layout title="Tienda Austro | Artesanías del sur del Ecuador">
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Artesanías del Austro, directo de las manos que las hacen</h1>
+      <p>Sombreros de paja toquilla, cerámica de Cuenca, joyería de Chordeleg y textiles con técnica ikat.</p>
+      <div class="acciones">
+        <a class="btn" href="/productos">Ver productos</a>
+        <a class="btn-sec" href="/nosotros">Conoce nuestra historia</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <span>👒</span><span>🏺</span><span>🧣</span>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Explora por categoría</h2>
+    <div class="categorias">
+      {categorias.map((c) => (
+        <a class="categoria" href="/productos">
+          <span aria-hidden="true">{c.icono}</span>
+          {c.nombre}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="encabezado">
+      <h2>Lo más pedido</h2>
+      <a href="/productos">Ver todo el catálogo</a>
+    </div>
+    <div class="destacados">
+      {destacados.map((p) => (
+        <article class="producto">
+          <div class="producto-img" aria-hidden="true">{p.icono}</div>
+          <h3>{p.nombre}</h3>
+          <p>{p.detalle}</p>
+          <strong>${p.precio.toFixed(2)}</strong>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Artesanos />
+  
+  <section class="bloque">
+    <h2>Por qué comprar con nosotros</h2>
+    <div class="beneficios">
+      {beneficios.map((b) => <Beneficio icono={b.icono} titulo={b.titulo} texto={b.texto} />)}
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 3rem 1.5rem;
+    background: #261f1d;
+    color: #faf7f2;
+    border-radius: 1rem;
+    margin-top: 1.5rem;
+  }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; margin: 0 0 1rem; }
+  .hero-texto p { color: #d9cfc6; max-width: 46ch; margin: 0 0 1.5rem; }
+  .acciones { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn, .btn-sec { padding: .7rem 1.3rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .btn { background: #b8442a; color: #fff; }
+  .btn:hover { background: #9c3a23; }
+  .btn-sec { border: 1px solid #d9cfc6; color: #faf7f2; }
+  .btn-sec:hover { background: rgba(255, 255, 255, .1); }
+  .hero-visual { display: flex; gap: 1rem; justify-content: center; font-size: 3.5rem; }
+  .hero-visual span { background: #f6e7c8; border-radius: 1rem; padding: 1rem 1.2rem; }
+  .hero-visual span:nth-child(2) { transform: translateY(1.2rem); background: #e5f0ee; }
+  .hero-visual span:nth-child(3) { background: #f7e4dd; }
+
+  .bloque { margin-top: 3rem; }
+  h2 { font-size: 1.4rem; margin: 0 0 1rem; color: #392b25; }
+  .encabezado { display: flex; justify-content: space-between; align-items: baseline; }
+  .encabezado a { color: #b8442a; font-weight: 600; }
+
+  .categorias { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .categoria {
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    padding: 1.2rem; background: #fff; border: 1px solid #eadbd1; border-radius: .85rem;
+    color: #392b25; font-weight: 600; text-decoration: none;
+  }
+  .categoria span { font-size: 2rem; }
+  .categoria:hover { border-color: #b8442a; }
+
+  .destacados, .beneficios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .producto { background: #fff; border-radius: .85rem; overflow: hidden; padding-bottom: 1rem; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
+  .producto-img { background: #f6e7c8; font-size: 3.5rem; text-align: center; padding: 1.5rem 0; }
+  .producto h3 { margin: .9rem 1rem .2rem; font-size: 1rem; color: #392b25; }
+  .producto p { margin: 0 1rem .6rem; font-size: .88rem; color: #776d67; }
+  .producto strong { margin: 0 1rem; color: #b8442a; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .categorias { grid-template-columns: repeat(2, 1fr); }
+    .destacados, .beneficios { grid-template-columns: 1fr; }
+  }
+</style>

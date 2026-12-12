@@ -6,17 +6,17 @@ const currentPath = Astro.url.pathname;
 <header class="navbar">
   <div class="navbar-container">
     <a href="/" class="brand">
-      <svg xmlns="http://w3.org" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c85a32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c85a32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">        <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
       </svg>
       <span>Tienda Austro</span>
     </a>
 
-    <nav class="nav-links">
-      <a href="/" class={currentPath === '/' ? 'active' : ''}>Inicio</a>
-      <a href="/productos" class={currentPath === '/productos' ? 'active' : ''}>Productos</a>
-      <a href="/nosotros" class={currentPath === '/nosotros' ? 'active' : ''}>Nosotros</a>
-    </nav>
+<nav class="nav-links">
+  <a href="/" class={currentPath === '/' ? 'active' : ''}>Inicio</a>
+  <a href="/productos" class={currentPath === '/productos' ? 'active' : ''}>Productos</a>
+  <a href="/nosotros" class={currentPath === '/nosotros' ? 'active' : ''}>Nosotros</a>
+  <a href="/contacto" class={currentPath === '/contacto' ? 'active' : ''}>Contacto</a>
+</nav>
   </div>
 </header>
 

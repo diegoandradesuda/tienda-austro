@@ -1,0 +1,41 @@
+---
+// src/components/secciones/Artesanos.astro
+const talleres = [
+  { nombre: 'Taller Toquilla Viva', ciudad: 'Sígsig', especialidad: 'Sombreros de paja toquilla' },
+  { nombre: 'Barro y Fuego', ciudad: 'Cuenca', especialidad: 'Cerámica esmaltada' },
+  { nombre: 'Filigrana Chordeleg', ciudad: 'Chordeleg', especialidad: 'Joyería en plata 950' },
+];
+---
+
+<section class="artesanos" aria-labelledby="t-artesanos">
+  <h2 id="t-artesanos">Nuestros artesanos</h2>
+  <p class="intro">Conoce los talleres del Austro que elaboran cada pieza.</p>
+
+  <div class="lista">
+    {talleres.map((t) => (
+      <article class="taller">
+        <h3>{t.nombre}</h3>
+        <p class="ciudad">{t.ciudad}</p>
+        <p class="especialidad">{t.especialidad}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .artesanos { margin-top: 3rem; }
+  h2 { font-size: 1.4rem; margin: 0 0 .4rem; color: #392b25; }
+  .intro { margin: 0 0 1rem; color: #776d67; }
+  .lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .taller {
+    background: #fff; border: 1px solid #eadbd1; border-left: 4px solid #b8442a;
+    border-radius: .85rem; padding: 1.2rem;
+  }
+  .taller h3 { margin: 0 0 .3rem; font-size: 1.05rem; color: #392b25; }
+  .ciudad { margin: 0 0 .6rem; font-size: .88rem; color: #b8442a; font-weight: 600; }
+  .especialidad { margin: 0; font-size: .92rem; color: #776d67; }
+
+  @media (max-width: 760px) {
+    .lista { grid-template-columns: 1fr; }
+  }
+</style>
